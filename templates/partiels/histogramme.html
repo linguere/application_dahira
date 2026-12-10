@@ -1,0 +1,6 @@
+{% if serie %}
+<div class="histogramme mt-4">
+  {% for mois, n in serie %}<div class="colonne" style="height: {% widthratio n maximum 100 %}%" title="{{ mois|date:'F Y' }} : {{ n }}"><span>{{ n }}</span></div>{% endfor %}
+</div>
+<div class="etiquettes">{% for mois, n in serie %}<div>{{ mois|date:"m/y" }}</div>{% endfor %}</div>
+{% else %}<p class="text-muted mb-0">Aucune donnée sur la période.</p>{% endif %}

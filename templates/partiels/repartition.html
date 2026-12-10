@@ -1,0 +1,6 @@
+{% for libelle, nombre, pourcent in lignes %}
+<div class="mb-2">
+  <div class="d-flex justify-content-between small"><span>{{ libelle }}</span><span>{{ nombre }} ({{ pourcent }} %)</span></div>
+  <div class="barre"><div style="width: {{ pourcent }}%"></div></div>
+</div>
+{% empty %}<p class="text-muted mb-0">Aucune donnée.</p>{% endfor %}

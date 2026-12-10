@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titre %}Niveaux d'étude{% endblock %}
+{% block contenu %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Niveaux d'étude</h1>
+  {% if user.est_administrateur %}<a class="btn btn-success" href="{% url 'daara:niveau_creer' %}">+ Nouveau niveau</a>{% endif %}
+</div>
+<div class="card shadow-sm"><table class="table table-hover mb-0">
+  <thead><tr><th>Ordre</th><th>Code</th><th>Libellé</th><th>Description</th><th>Élèves actifs</th><th>État</th>{% if user.est_administrateur %}<th></th>{% endif %}</tr></thead>
+  <tbody>
+  {% for n in niveaux %}
+  <tr><td>{{ n.ordre }}</td><td>{{ n.code_niveau }}</td><td>{{ n.libelle }}</td><td class="small">{{ n.description }}</td><td>{{ n.nb_eleves }}</td>
+    <td>{% if n.actif %}<span class="badge bg-success">Actif</span>{% else %}<span class="badge bg-secondary">Inactif</span>{% endif %}</td>
+    {% if user.est_administrateur %}<td class="text-end text-nowrap">
+      <a class="btn btn-sm btn-outline-success" href="{% url 'daara:niveau_modifier' n.pk %}">Modifier</a>
+      <a class="btn btn-sm btn-outline-danger" href="{% url 'daara:niveau_supprimer' n.pk %}">Supprimer</a></td>{% endif %}</tr>
+  {% empty %}<tr><td colspan="7" class="text-muted">Aucun niveau. Lancez <code>python manage.py initialiser_niveaux</code> pour créer les niveaux d'exemple.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

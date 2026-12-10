@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titre %}Statistiques talibés{% endblock %}
+{% block contenu %}
+<h1 class="h3 mb-3">Statistiques des talibés</h1>
+{% include "partiels/filtres.html" %}
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card kpi shadow-sm"><div class="card-body"><div class="text-muted">Talibés actifs</div><div class="valeur">{{ stats.total_talibes }}</div></div></div></div>
+  <div class="col-md-4"><div class="card kpi shadow-sm"><div class="card-body"><div class="text-muted">Inactifs</div><div class="valeur">{{ stats.total_inactifs }}</div></div></div></div>
+  <div class="col-md-4"><div class="card kpi shadow-sm"><div class="card-body"><div class="text-muted">Adhésions sur la période</div><div class="valeur">{{ stats.nouvelles_adhesions }}</div></div></div></div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-5"><div class="card shadow-sm h-100"><div class="card-body">
+    <h2 class="h5">Répartition par statut</h2>
+    {% for libelle, nombre, pourcent in statuts %}
+    <div class="mb-2"><div class="d-flex justify-content-between small"><span>{{ libelle }}</span><span>{{ nombre }} ({{ pourcent }} %)</span></div>
+      <div class="barre"><div style="width: {{ pourcent }}%"></div></div></div>
+    {% endfor %}
+  </div></div></div>
+  <div class="col-lg-7"><div class="card shadow-sm h-100"><div class="card-body">
+    <h2 class="h5">Évolution des adhésions (par mois)</h2>
+    {% include "partiels/histogramme.html" with serie=stats.evolution_adhesions %}
+  </div></div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load roles %}
+{% block titre %}Liste des Hafiz{% endblock %}
+{% block contenu %}
+<h1 class="h3 mb-3"><span class="hafiz">★</span> Liste honorifique des Hafiz</h1>
+<div class="card shadow-sm"><table class="table table-hover mb-0">
+  <thead><tr><th>Élève</th><th>Date d'achèvement</th><th>Validée par</th><th>Récompenses</th>{% if user|a_role:"SECRETAIRE,OUSTAZ" %}<th></th>{% endif %}</tr></thead>
+  <tbody>
+  {% for m in memorisations %}
+  <tr><td>{{ m.eleve.nom_complet }} <span class="text-muted small">{{ m.eleve.code_personnel }}</span></td>
+    <td>{{ m.date_achevement|date:"d/m/Y" }}</td>
+    <td>{% if m.validee_par %}{{ m.validee_par.nom_complet }}{% else %}<span class="text-warning">en attente</span>{% endif %}</td>
+    <td>{% for r in m.recompenses.all %}{{ r.get_type_recompense_display }}{% if r.mention %} ({{ r.mention }}){% endif %}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</td>
+    {% if user|a_role:"SECRETAIRE,OUSTAZ" %}<td class="text-end"><a class="btn btn-sm btn-outline-success" target="_blank" href="{% url 'daara:certificat' m.pk %}">Certificat</a></td>{% endif %}</tr>
+  {% empty %}<tr><td colspan="5" class="text-muted">Aucun Hafiz enregistré pour le moment.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{% include "partiels/pagination.html" %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load roles %}
+{% block titre %}Charge de travail{% endblock %}
+{% block contenu %}
+<h1 class="h3 mb-3">Charge de travail des Oustaz</h1>
+<div class="card shadow-sm"><div class="card-body">
+  {% for o in charge %}
+  <div class="row align-items-center mb-2">
+    <div class="col-md-3"><a href="{% url 'daara:oustaz_fiche' o.pk %}">{{ o.nom_complet }}</a></div>
+    <div class="col-md-8"><div class="barre"><div style="width: {% widthratio o.nb_eleves maximum 100 %}%"></div></div></div>
+    <div class="col-md-1 text-end fw-bold">{{ o.nb_eleves }}</div>
+  </div>
+  {% empty %}<p class="text-muted mb-0">Aucun Oustaz actif.</p>{% endfor %}
+</div></div>
+{% endblock %}

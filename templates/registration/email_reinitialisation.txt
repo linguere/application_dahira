@@ -1,0 +1,10 @@
+Bonjour {{ user.get_full_name|default:user.username }},
+
+Une demande de réinitialisation du mot de passe a été faite pour votre compte « {{ user.username }} ».
+Pour choisir un nouveau mot de passe, ouvrez le lien suivant :
+
+{{ protocol }}://{{ domain }}{% url 'comptes:reinitialisation_confirmation' uidb64=uid token=token %}
+
+Si vous n'êtes pas à l'origine de cette demande, ignorez ce message.
+
+Dahira Ansaroudine Linguère

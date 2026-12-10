@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load roles %}
+{% block titre %}{{ oustaz.nom_complet }}{% endblock %}
+{% block contenu %}
+<div class="d-flex justify-content-between align-items-start mb-3 flex-wrap gap-2">
+  <div>
+    <h1 class="h3 mb-0">Oustaz {{ oustaz.nom_complet }}</h1>
+    <span class="text-muted">{{ oustaz.code_oustaz }} · {{ oustaz.obtenir_nombre_eleves }} élève(s) encadré(s)</span>
+    {% if not oustaz.actif %}<span class="badge bg-secondary ms-1">Inactif</span>{% endif %}
+  </div>
+  {% if user.est_administrateur %}
+  <div class="d-flex gap-2">
+    <a class="btn btn-success" href="{% url 'daara:oustaz_modifier' oustaz.pk %}">Modifier</a>
+    {% if oustaz.actif %}<a class="btn btn-outline-danger" href="{% url 'daara:oustaz_desactiver' oustaz.pk %}">Désactiver</a>
+    {% else %}<a class="btn btn-outline-success" href="{% url 'daara:oustaz_reactiver' oustaz.pk %}">Réactiver</a>{% endif %}
+  </div>
+  {% endif %}
+</div>
+<div class="row g-4">
+  <div class="col-lg-5"><div class="card shadow-sm"><div class="card-body">
+    <dl class="row mb-0">
+      <dt class="col-sm-5">Téléphone</dt><dd class="col-sm-7">{{ oustaz.telephone|default:"—" }}</dd>
+      <dt class="col-sm-5">E-mail</dt><dd class="col-sm-7">{{ oustaz.email|default:"—" }}</dd>
+      <dt class="col-sm-5">Adresse</dt><dd class="col-sm-7">{{ oustaz.adresse|default:"—" }}</dd>
+      <dt class="col-sm-5">Spécialité</dt><dd class="col-sm-7">{{ oustaz.specialite|default:"—" }}</dd>
+      <dt class="col-sm-5">Début de service</dt><dd class="col-sm-7">{{ oustaz.date_debut|date:"d/m/Y" }}</dd>
+      <dt class="col-sm-5">Fin de service</dt><dd class="col-sm-7">{{ oustaz.date_fin|date:"d/m/Y"|default:"—" }}</dd>
+      <dt class="col-sm-5">Durée de service</dt><dd class="col-sm-7">{{ oustaz.calculer_duree_service|duree }}</dd>
+    </dl>
+  </div></div></div>
+  <div class="col-lg-7">
+    <div class="card shadow-sm mb-4"><div class="card-body">
+      <h2 class="h5">Élèves actuels</h2>
+      <table class="table table-sm mb-0"><thead><tr><th>Élève</th><th>Niveau</th><th>Depuis</th></tr></thead><tbody>
+      {% for a in affectations_actives %}
+        <tr><td><a href="{% url 'daara:eleve_fiche' a.eleve.pk %}">{{ a.eleve.nom_complet }}</a></td><td>{{ a.eleve.niveau }}</td><td>{{ a.date_debut|date:"d/m/Y" }}</td></tr>
+      {% empty %}<tr><td colspan="3" class="text-muted">Aucun élève.</td></tr>{% endfor %}
+      </tbody></table>
+    </div></div>
+    <div class="card shadow-sm"><div class="card-body">
+      <h2 class="h5">Historique des élèves</h2>
+      <table class="table table-sm mb-0"><thead><tr><th>Élève</th><th>Début</th><th>Fin</th><th>Commentaire</th></tr></thead><tbody>
+      {% for a in historique %}
+        <tr><td>{{ a.eleve.nom_complet }}</td><td>{{ a.date_debut|date:"d/m/Y" }}</td><td>{{ a.date_fin|date:"d/m/Y" }}</td><td>{{ a.commentaire }}</td></tr>
+      {% empty %}<tr><td colspan="4" class="text-muted">Aucun historique.</td></tr>{% endfor %}
+      </tbody></table>
+    </div></div>
+  </div>
+</div>
+<a href="{% url 'daara:oustaz' %}" class="btn btn-link mt-3">← Retour à la liste</a>
+{% endblock %}

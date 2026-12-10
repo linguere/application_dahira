@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block contenu %}
+<div class="card shadow connexion-carte"><div class="card-body p-4">
+  <h1 class="h5">Nouveau mot de passe</h1>
+  {% if validlink %}
+  <form method="post">{% csrf_token %}{% include "partiels/champs.html" %}
+    <button class="btn btn-success mt-3">Valider</button>
+  </form>
+  {% else %}
+  <p class="text-danger">Ce lien n'est plus valide. Faites une nouvelle demande.</p>
+  {% endif %}
+</div></div>
+{% endblock %}

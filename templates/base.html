@@ -1,0 +1,80 @@
+{% load static roles %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}{{ titre|default:"Accueil" }}{% endblock %} · Dahira Ansaroudine Linguère</title>
+  <link href="{% static 'vendor/bootstrap/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'css/dahira.css' %}" rel="stylesheet">
+</head>
+<body>
+{% if user.is_authenticated %}
+<nav class="navbar navbar-expand-lg navbar-dahira mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="{% url 'statistiques:dashboard' %}">Dahira Ansaroudine Linguère</a>
+    <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'statistiques:dashboard' %}">Tableau de bord</a></li>
+        {% if user|a_role:"SECRETAIRE,CONSULTANT" %}
+        <li class="nav-item"><a class="nav-link" href="{% url 'talibes:liste' %}">Talibés</a></li>
+        {% endif %}
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Daara</a>
+          <ul class="dropdown-menu">
+            {% if user.est_oustaz %}<li><a class="dropdown-item" href="{% url 'daara:mes_eleves' %}">Mes élèves</a></li>{% endif %}
+            <li><a class="dropdown-item" href="{% url 'daara:eleves' %}">Élèves</a></li>
+            {% if user|a_role:"SECRETAIRE" %}<li><a class="dropdown-item" href="{% url 'daara:oustaz' %}">Oustaz</a></li>{% endif %}
+            {% if user.est_administrateur %}<li><a class="dropdown-item" href="{% url 'daara:charge' %}">Charge de travail</a></li>{% endif %}
+            <li><a class="dropdown-item" href="{% url 'daara:niveaux' %}">Niveaux d'étude</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{% url 'daara:hafiz' %}">Liste des Hafiz</a></li>
+            <li><a class="dropdown-item" href="{% url 'daara:recompenses' %}">Récompenses</a></li>
+          </ul>
+        </li>
+        {% if user|a_role:"CONSULTANT" %}
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Statistiques</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="{% url 'statistiques:talibes' %}">Statistiques talibés</a></li>
+            <li><a class="dropdown-item" href="{% url 'statistiques:daara' %}">Statistiques Daara</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{% url 'statistiques:rapport_mensuel' %}">Rapport mensuel</a></li>
+            {% if user.est_administrateur %}<li><a class="dropdown-item" href="{% url 'statistiques:rapport_personnalise' %}">Rapport personnalisé</a></li>{% endif %}
+          </ul>
+        </li>
+        {% endif %}
+        {% if user.est_administrateur %}
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Administration</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="{% url 'comptes:utilisateurs' %}">Utilisateurs et rôles</a></li>
+            <li><a class="dropdown-item" href="{% url 'comptes:journal' %}">Journal d'audit</a></li>
+            <li><a class="dropdown-item" href="{% url 'comptes:sauvegardes' %}">Sauvegardes</a></li>
+            {% if user.is_staff %}<li><a class="dropdown-item" href="{% url 'admin:index' %}">Admin Django</a></li>{% endif %}
+          </ul>
+        </li>
+        {% endif %}
+      </ul>
+      <div class="dropdown">
+        <a class="nav-link dropdown-toggle text-white" href="#" data-bs-toggle="dropdown">{{ user.get_full_name|default:user.username }} · {{ user.get_role_display }}</a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="{% url 'comptes:mot_de_passe' %}">Changer mon mot de passe</a></li>
+          <li><form method="post" action="{% url 'comptes:deconnexion' %}">{% csrf_token %}<button class="dropdown-item">Se déconnecter</button></form></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+{% endif %}
+<main class="container-fluid px-4 pb-5">
+  {% for message in messages %}
+  <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show">
+    {{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+  {% endfor %}
+  {% block contenu %}{% endblock %}
+</main>
+<script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>
