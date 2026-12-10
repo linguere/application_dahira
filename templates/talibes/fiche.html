@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load roles %}
+{% block titre %}{{ talibe.nom_complet }}{% endblock %}
+{% block contenu %}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+  <div>
+    <h1 class="h3 mb-0">{{ talibe.nom_complet }}</h1>
+    <span class="text-muted">{{ talibe.identifiant_unique }}</span>
+    <span class="badge badge-statut ms-2">{{ talibe.get_statut_display }}</span>
+    {% if not talibe.actif %}<span class="badge bg-secondary ms-1">Inactif</span>{% endif %}
+  </div>
+  <div class="d-flex gap-2">
+    {% if user|a_role:"SECRETAIRE" %}
+      <a class="btn btn-outline-success" href="{% url 'talibes:statut' talibe.pk %}">Changer le statut</a>
+      <a class="btn btn-success" href="{% url 'talibes:modifier' talibe.pk %}">Modifier</a>
+    {% endif %}
+    {% if user.est_administrateur %}
+      {% if talibe.actif %}
+      <a class="btn btn-outline-danger" href="{% url 'talibes:desactiver' talibe.pk %}">Supprimer</a>
+      {% else %}
+      <form method="post" action="{% url 'talibes:reactiver' talibe.pk %}">{% csrf_token %}<button class="btn btn-outline-success">Réactiver</button></form>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-6"><div class="card shadow-sm"><div class="card-body">
+    <h2 class="h5">Informations</h2>
+    <dl class="row mb-0">
+      <dt class="col-sm-5">Prénom</dt><dd class="col-sm-7">{{ talibe.prenom }}</dd>
+      <dt class="col-sm-5">Nom</dt><dd class="col-sm-7">{{ talibe.nom }}</dd>
+      <dt class="col-sm-5">Adresse</dt><dd class="col-sm-7">{{ talibe.adresse|default:"—" }}</dd>
+      <dt class="col-sm-5">Téléphone</dt><dd class="col-sm-7">{{ talibe.telephone|default:"—" }}</dd>
+      <dt class="col-sm-5">Date d'adhésion</dt><dd class="col-sm-7">{{ talibe.date_adhesion|date:"d/m/Y" }}</dd>
+      <dt class="col-sm-5">Statut Dahira</dt><dd class="col-sm-7">{{ talibe.get_statut_display }}</dd>
+      <dt class="col-sm-5">Créé le</dt><dd class="col-sm-7">{{ talibe.date_creation|date:"d/m/Y H:i" }}</dd>
+      <dt class="col-sm-5">Modifié le</dt><dd class="col-sm-7">{{ talibe.date_modification|date:"d/m/Y H:i" }}</dd>
+    </dl>
+  </div></div></div>
+  {% if historique is not None %}
+  <div class="col-lg-6"><div class="card shadow-sm"><div class="card-body">
+    <h2 class="h5">Historique des changements</h2>
+    <ul class="list-unstyled small mb-0">
+    {% for h in historique %}
+      <li class="mb-2"><strong>{{ h.date|date:"d/m/Y H:i" }}</strong> · {{ h.get_action_display }} par {{ h.nom_utilisateur|default:"système" }}
+        {% if h.details %}<div class="text-muted">{{ h.details|linebreaksbr }}</div>{% endif %}</li>
+    {% empty %}<li class="text-muted">Aucun historique.</li>{% endfor %}
+    </ul>
+  </div></div></div>
+  {% endif %}
+</div>
+<a href="{% url 'talibes:liste' %}" class="btn btn-link mt-3">← Retour à la liste</a>
+{% endblock %}

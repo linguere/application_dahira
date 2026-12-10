@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load roles %}
+{% block titre %}Tableau de bord{% endblock %}
+{% block contenu %}
+<h1 class="h3 mb-3">Tableau de bord</h1>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg"><div class="card kpi shadow-sm"><div class="card-body"><div class="text-muted">Talibés actifs</div><div class="valeur">{{ total_talibes }}</div></div></div></div>
+  <div class="col-6 col-lg"><div class="card kpi shadow-sm"><div class="card-body"><div class="text-muted">Élèves actifs</div><div class="valeur">{{ total_eleves }}</div></div></div></div>
+  <div class="col-6 col-lg"><div class="card kpi shadow-sm"><div class="card-body"><div class="text-muted">Oustaz actifs</div><div class="valeur">{{ total_oustaz }}</div></div></div></div>
+  <div class="col-6 col-lg"><div class="card kpi shadow-sm"><div class="card-body"><div class="text-muted">Hafiz</div><div class="valeur">{{ total_hafiz }}</div></div></div></div>
+  <div class="col-6 col-lg"><div class="card kpi shadow-sm"><div class="card-body"><div class="text-muted">Taux de mémorisation</div><div class="valeur">{{ taux_memorisation }} %</div></div></div></div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-6"><div class="card shadow-sm h-100"><div class="card-body">
+    <h2 class="h5">Talibés par statut</h2>{% include "partiels/repartition.html" with lignes=statuts %}
+  </div></div></div>
+  <div class="col-lg-6"><div class="card shadow-sm h-100"><div class="card-body">
+    <h2 class="h5">Élèves par niveau</h2>{% include "partiels/repartition.html" with lignes=niveaux %}
+  </div></div></div>
+  <div class="col-lg-4"><div class="card shadow-sm h-100"><div class="card-body">
+    <h2 class="h5">Dernières inscriptions au Daara</h2>
+    <ul class="list-unstyled mb-0">{% for e in derniers_eleves %}<li>{{ e.nom_complet }} <span class="text-muted small">· {{ e.niveau }} · {{ e.date_inscription|date:"d/m/Y" }}</span></li>{% empty %}<li class="text-muted">Aucune.</li>{% endfor %}</ul>
+  </div></div></div>
+  {% if derniers_talibes is not None %}
+  <div class="col-lg-4"><div class="card shadow-sm h-100"><div class="card-body">
+    <h2 class="h5">Derniers talibés enregistrés</h2>
+    <ul class="list-unstyled mb-0">{% for t in derniers_talibes %}<li>{{ t.nom_complet }} <span class="text-muted small">· {{ t.get_statut_display }}</span></li>{% empty %}<li class="text-muted">Aucun.</li>{% endfor %}</ul>
+  </div></div></div>
+  {% endif %}
+  <div class="col-lg-4"><div class="card shadow-sm h-100"><div class="card-body">
+    <h2 class="h5"><span class="hafiz">★</span> Derniers Hafiz</h2>
+    <ul class="list-unstyled mb-0">{% for m in derniers_hafiz %}<li>{{ m.eleve.nom_complet }} <span class="text-muted small">· {{ m.date_achevement|date:"d/m/Y" }}</span></li>{% empty %}<li class="text-muted">Aucun.</li>{% endfor %}</ul>
+  </div></div></div>
+  {% if activites %}
+  <div class="col-12"><div class="card shadow-sm"><div class="card-body">
+    <h2 class="h5">Activités récentes</h2>
+    <table class="table table-sm mb-0"><tbody>
+    {% for a in activites %}<tr><td class="text-nowrap">{{ a.date|date:"d/m/Y H:i" }}</td><td>{{ a.nom_utilisateur|default:"système" }}</td><td>{{ a.get_action_display }}</td><td>{{ a.type_objet }}</td><td>{{ a.representation }}</td></tr>{% endfor %}
+    </tbody></table>
+  </div></div></div>
+  {% endif %}
+</div>
+{% endblock %}

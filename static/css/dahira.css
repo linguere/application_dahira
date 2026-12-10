@@ -1,0 +1,19 @@
+:root { --dahira-vert: #1b5e20; --dahira-vert-clair: #e8f5e9; --dahira-or: #c9a227; }
+body { background: #f6f8f6; }
+.navbar-dahira { background: var(--dahira-vert); }
+.navbar-dahira .navbar-brand, .navbar-dahira .nav-link, .navbar-dahira .dropdown-toggle { color: #fff !important; }
+.navbar-dahira .nav-link:hover { color: var(--dahira-or) !important; }
+.kpi { border: 0; border-left: 5px solid var(--dahira-vert); }
+.kpi .valeur { font-size: 2rem; font-weight: 700; color: var(--dahira-vert); }
+.barre { background: var(--dahira-vert-clair); border-radius: 4px; height: 1.2rem; }
+.barre > div { background: var(--dahira-vert); height: 100%; border-radius: 4px; }
+.histogramme { display: flex; align-items: flex-end; gap: 4px; height: 160px; }
+.histogramme .colonne { flex: 1; background: var(--dahira-vert); border-radius: 3px 3px 0 0; min-height: 2px; position: relative; }
+.histogramme .colonne span { position: absolute; top: -1.3rem; width: 100%; text-align: center; font-size: .75rem; }
+.etiquettes { display: flex; gap: 4px; font-size: .7rem; }
+.etiquettes div { flex: 1; text-align: center; }
+.table thead th { background: var(--dahira-vert-clair); }
+.badge-statut { background: var(--dahira-or); }
+.hafiz { color: var(--dahira-or); }
+.connexion-carte { max-width: 420px; margin: 8vh auto; }
+@media print { .navbar, .no-print, form { display: none !important; } }

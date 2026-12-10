@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titre %}Journal d'audit{% endblock %}
+{% block contenu %}
+<h1 class="h3 mb-3">Journal d'audit</h1>
+<form method="get" class="card card-body shadow-sm mb-3"><div class="row g-2">
+  <div class="col-md"><input name="q" value="{{ q }}" class="form-control" placeholder="Utilisateur, objet, détail..."></div>
+  <div class="col-md"><select name="action" class="form-select"><option value="">Toutes les actions</option>
+    {% for v, l in actions %}<option value="{{ v }}" {% if v == action_courante %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  <div class="col-md-auto"><button class="btn btn-success">Filtrer</button></div>
+</div></form>
+<div class="card shadow-sm"><table class="table table-sm table-hover mb-0">
+  <thead><tr><th>Date</th><th>Utilisateur</th><th>Action</th><th>Type</th><th>Objet</th><th>Détails</th><th>IP</th></tr></thead>
+  <tbody>
+  {% for e in entrees %}
+  <tr>
+    <td class="text-nowrap">{{ e.date|date:"d/m/Y H:i:s" }}</td><td>{{ e.nom_utilisateur|default:"—" }}</td>
+    <td>{{ e.get_action_display }}</td><td>{{ e.type_objet }}</td><td>{{ e.representation }}</td>
+    <td class="small">{{ e.details|linebreaksbr }}</td><td>{{ e.adresse_ip|default:"" }}</td>
+  </tr>
+  {% empty %}<tr><td colspan="7" class="text-muted">Aucune entrée.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{% include "partiels/pagination.html" %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1 class="h3 mb-3">{{ titre }}</h1>
+<form method="get" class="card card-body shadow-sm mb-3 no-print">
+  {% include "partiels/champs.html" %}
+  <div class="d-flex gap-2 mt-3">
+    <button class="btn btn-success">Afficher</button>
+    {% if sections and form.mois %}
+    <button class="btn btn-outline-success" name="format" value="pdf">Exporter PDF</button>
+    <button class="btn btn-outline-success" name="format" value="xlsx">Exporter Excel</button>
+    {% endif %}
+  </div>
+</form>
+{% if sections %}
+<p class="text-muted">{{ sous_titre }}</p>
+{% for intitule, entetes, lignes in sections %}
+<div class="card shadow-sm mb-3"><div class="card-body">
+  <h2 class="h5">{{ intitule }}</h2>
+  {% if lignes %}
+  <div class="table-responsive"><table class="table table-sm mb-0">
+    <thead><tr>{% for e in entetes %}<th>{{ e }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for ligne in lignes %}<tr>{% for v in ligne %}<td>{% if v is True %}Oui{% elif v is False %}Non{% else %}{{ v }}{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}<p class="text-muted mb-0">Aucune donnée.</p>{% endif %}
+</div></div>
+{% endfor %}
+{% endif %}
+{% endblock %}

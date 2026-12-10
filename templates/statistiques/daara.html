@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block titre %}Statistiques Daara{% endblock %}
+{% block contenu %}
+<h1 class="h3 mb-3">Statistiques du Daara</h1>
+{% include "partiels/filtres.html" %}
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg"><div class="card kpi shadow-sm"><div class="card-body"><div class="text-muted">Élèves actifs</div><div class="valeur">{{ stats.total_eleves }}</div></div></div></div>
+  <div class="col-6 col-lg"><div class="card kpi shadow-sm"><div class="card-body"><div class="text-muted">Inscriptions (période)</div><div class="valeur">{{ stats.nouvelles_inscriptions }}</div></div></div></div>
+  <div class="col-6 col-lg"><div class="card kpi shadow-sm"><div class="card-body"><div class="text-muted">Hafiz</div><div class="valeur">{{ stats.total_hafiz }}</div></div></div></div>
+  <div class="col-6 col-lg"><div class="card kpi shadow-sm"><div class="card-body"><div class="text-muted">Taux de mémorisation</div><div class="valeur">{{ stats.taux_memorisation }} %</div></div></div></div>
+  <div class="col-6 col-lg"><div class="card kpi shadow-sm"><div class="card-body"><div class="text-muted">Progressions (période)</div><div class="valeur">{{ stats.progressions_periode }}</div></div></div></div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-5"><div class="card shadow-sm h-100"><div class="card-body">
+    <h2 class="h5">Élèves par niveau</h2>{% include "partiels/repartition.html" with lignes=niveaux %}
+  </div></div></div>
+  <div class="col-lg-7"><div class="card shadow-sm h-100"><div class="card-body">
+    <h2 class="h5">Évolution des inscriptions (par mois)</h2>
+    {% include "partiels/histogramme.html" with serie=stats.evolution_inscriptions %}
+  </div></div></div>
+  <div class="col-12"><div class="card shadow-sm"><div class="card-body">
+    <h2 class="h5">Charge des Oustaz</h2>
+    <table class="table table-sm mb-0"><thead><tr><th>Oustaz</th><th>Élèves encadrés</th></tr></thead><tbody>
+    {% for o in stats.charge_oustaz %}<tr><td>{{ o.nom_complet }}</td><td>{{ o.nb_eleves }}</td></tr>{% empty %}<tr><td colspan="2" class="text-muted">Aucun Oustaz actif.</td></tr>{% endfor %}
+    </tbody></table>
+  </div></div></div>
+</div>
+{% endblock %}

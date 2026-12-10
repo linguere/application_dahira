@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block titre %}Utilisateurs{% endblock %}
+{% block contenu %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Utilisateurs et rôles</h1>
+  <a href="{% url 'comptes:utilisateur_creer' %}" class="btn btn-success">+ Nouvel utilisateur</a>
+</div>
+<form method="get" class="card card-body shadow-sm mb-3"><div class="row g-2">
+  <div class="col-md"><input name="q" value="{{ q }}" class="form-control" placeholder="Nom ou identifiant"></div>
+  <div class="col-md"><select name="role" class="form-select"><option value="">Tous les rôles</option>
+    {% for v, l in roles %}<option value="{{ v }}" {% if v == role_courant %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  <div class="col-md-auto"><button class="btn btn-success">Filtrer</button></div>
+</div></form>
+<div class="card shadow-sm"><table class="table table-hover mb-0">
+  <thead><tr><th>Identifiant</th><th>Nom</th><th>E-mail</th><th>Rôle</th><th>Fiche Oustaz</th><th>État</th><th>Dernière connexion</th><th></th></tr></thead>
+  <tbody>
+  {% for u in utilisateurs %}
+  <tr>
+    <td>{{ u.username }}{% if u.is_superuser %} <span class="badge bg-dark">superadmin</span>{% endif %}</td>
+    <td>{{ u.get_full_name }}</td><td>{{ u.email }}</td><td>{{ u.get_role_display }}</td>
+    <td>{{ u.oustaz|default:"" }}</td>
+    <td>{% if u.is_active %}<span class="badge bg-success">Actif</span>{% else %}<span class="badge bg-secondary">Désactivé</span>{% endif %}</td>
+    <td>{{ u.last_login|date:"d/m/Y H:i"|default:"—" }}</td>
+    <td class="text-end text-nowrap">
+      <a class="btn btn-sm btn-outline-success" href="{% url 'comptes:utilisateur_modifier' u.pk %}">Modifier</a>
+      <a class="btn btn-sm btn-outline-secondary" href="{% url 'comptes:utilisateur_role' u.pk %}">Rôle</a>
+      <a class="btn btn-sm btn-outline-secondary" href="{% url 'comptes:utilisateur_mot_de_passe' u.pk %}">Mot de passe</a>
+    </td>
+  </tr>
+  {% empty %}<tr><td colspan="8" class="text-muted">Aucun utilisateur.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{% include "partiels/pagination.html" %}
+{% endblock %}

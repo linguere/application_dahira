@@ -1,0 +1,11 @@
+<form method="get" class="card card-body shadow-sm mb-3 no-print">
+  <div class="row g-2 align-items-end">
+    {% for champ in form %}
+    <div class="col-md">
+      <label class="form-label small mb-0" for="{{ champ.id_for_label }}">{{ champ.label }}</label>
+      {{ champ }}
+    </div>
+    {% endfor %}
+    <div class="col-md-auto"><button class="btn btn-success">Filtrer</button></div>
+  </div>
+</form>
